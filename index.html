@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>成果報告部屋、ぜんぶ読みました｜2026年1〜3月</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Shippori+Mincho:wght@400;500;600;700;800&family=Noto+Serif+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1c2c44;
+    --navy-deep: #131e2f;
+    --beige: #f2ece5;
+    --beige-light: #faf6f0;
+    --darkred: #660000;
+    --darkred-soft: #823333;
+    --mauve: #936c80;
+    --mauve-light: #b89aa8;
+    --gold: #c8a96a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Serif JP', 'Shippori Mincho', serif;
+    background: var(--navy);
+    color: var(--beige);
+    line-height: 1.85;
+    font-weight: 400;
+    overflow-x: hidden;
+  }
+
+  /* ==========  Decorative Botanical SVGs (background)  ========== */
+  .botanical-bg {
+    position: fixed;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.08;
+  }
+  .botanical-bg.tl { top: -50px; left: -80px; width: 380px; transform: rotate(-15deg); }
+  .botanical-bg.br { bottom: -80px; right: -100px; width: 420px; transform: rotate(160deg); }
+
+  /* ==========  HERO  ========== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 80px 24px;
+    position: relative;
+    text-align: center;
+    background:
+      radial-gradient(ellipse at top, rgba(147, 108, 128, 0.15), transparent 60%),
+      radial-gradient(ellipse at bottom, rgba(102, 0, 0, 0.12), transparent 70%),
+      var(--navy);
+  }
+
+  .hero-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    letter-spacing: 0.15em;
+    color: var(--mauve-light);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.3s forwards;
+  }
+
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: '✦';
+    margin: 0 16px;
+    color: var(--gold);
+    font-size: 12px;
+    vertical-align: middle;
+  }
+
+  .hero h1 {
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 700;
+    font-size: clamp(34px, 6vw, 64px);
+    line-height: 1.3;
+    color: var(--beige);
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.6s forwards;
+  }
+
+  .hero h1 .accent {
+    color: var(--mauve-light);
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+  }
+
+  .hero-period {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(20px, 2.5vw, 28px);
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.9s forwards;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: clamp(40px, 8vw, 100px);
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 24px;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.2s forwards;
+  }
+
+  .hero-stat {
+    text-align: center;
+  }
+
+  .hero-stat .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(60px, 10vw, 110px);
+    font-weight: 600;
+    color: var(--beige);
+    line-height: 1;
+    display: block;
+  }
+
+  .hero-stat .label {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--mauve-light);
+    margin-top: 8px;
+    display: block;
+  }
+
+  .hero-divider {
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--mauve), transparent);
+    align-self: stretch;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 32px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--mauve);
+    letter-spacing: 0.15em;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.5s forwards, bounce 2s ease infinite 2.5s;
+  }
+
+  /* ==========  INTRO  ========== */
+  .intro {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 120px 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .intro p {
+    font-size: 18px;
+    line-height: 2;
+    margin-bottom: 24px;
+    color: var(--beige);
+  }
+
+  .intro p.lead {
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--beige-light);
+  }
+
+  /* ==========  SECTION  ========== */
+  .section {
+    padding: 100px 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-beige {
+    background: var(--beige);
+    color: var(--navy);
+  }
+
+  .section-mauve {
+    background: linear-gradient(180deg, var(--mauve) 0%, var(--mauve-light) 100%);
+    color: var(--navy);
+  }
+
+  .section-darkred {
+    background: var(--darkred);
+    color: var(--beige);
+  }
+
+  .section-inner {
+    max-width: 920px;
+    margin: 0 auto;
+  }
+
+  .section-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--mauve);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .section-beige .section-eyebrow { color: var(--darkred); }
+  .section-darkred .section-eyebrow { color: var(--mauve-light); }
+
+  .section-eyebrow::before {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: currentColor;
+    display: inline-block;
+  }
+
+  .section h2 {
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 700;
+    font-size: clamp(28px, 4.5vw, 44px);
+    line-height: 1.4;
+    margin-bottom: 48px;
+  }
+
+  .section h2 .accent {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 500;
+    color: var(--mauve);
+  }
+
+  .section-beige h2 .accent { color: var(--darkred); }
+  .section-darkred h2 .accent { color: var(--gold); }
+  .section-mauve h2 .accent { color: var(--navy); }
+
+  /* ==========  MEMBER CARDS  ========== */
+  .member-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px;
+    margin-top: 48px;
+  }
+
+  .member-card {
+    background: rgba(242, 236, 229, 0.06);
+    border: 1px solid rgba(184, 154, 168, 0.3);
+    padding: 36px 28px;
+    border-radius: 4px;
+    position: relative;
+    transition: all 0.4s ease;
+  }
+
+  .section-beige .member-card {
+    background: rgba(28, 44, 68, 0.04);
+    border: 1px solid rgba(28, 44, 68, 0.15);
+  }
+
+  .member-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--mauve);
+  }
+
+  .member-card .avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--mauve);
+    color: var(--beige);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    letter-spacing: 0.05em;
+  }
+
+  .section-beige .member-card .avatar {
+    background: var(--darkred);
+  }
+
+  .member-card .brand {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .member-card .role {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    opacity: 0.7;
+    margin-bottom: 20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+  }
+
+  .member-card .achievement {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 40px;
+    font-weight: 800;
+    color: var(--mauve-light);
+    margin: 12px 0;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+  }
+
+  .section-beige .member-card .achievement { color: var(--navy); font-weight: 800; }
+
+  .member-card .achievement .yen {
+    font-size: 22px;
+    font-weight: 500;
+    margin-left: 4px;
+  }
+
+  .member-card p {
+    font-size: 14px;
+    line-height: 1.85;
+    opacity: 0.85;
+  }
+
+  /* ==========  QUOTE BLOCK  ========== */
+  .quote-block {
+    margin: 48px 0;
+    padding: 40px 32px;
+    border-left: 3px solid var(--mauve);
+    background: rgba(242, 236, 229, 0.04);
+    position: relative;
+  }
+
+  .section-beige .quote-block {
+    background: rgba(102, 0, 0, 0.04);
+    border-left: 3px solid var(--darkred);
+  }
+
+  .quote-block::before {
+    content: '"';
+    position: absolute;
+    top: -20px;
+    left: 16px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px;
+    color: var(--mauve);
+    line-height: 1;
+  }
+
+  .section-beige .quote-block::before {
+    color: var(--darkred);
+    opacity: 0.4;
+  }
+
+  .quote-block .quote-text {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 17px;
+    font-style: italic;
+    line-height: 2;
+    margin-bottom: 16px;
+  }
+
+  .quote-block .quote-author {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    opacity: 0.8;
+  }
+
+  .quote-block .quote-author::before {
+    content: '—';
+    margin-right: 8px;
+  }
+
+  /* ==========  HIGHLIGHT TEXT  ========== */
+  .highlight-text {
+    background: linear-gradient(transparent 60%, var(--mauve-light) 60%);
+    padding: 0 4px;
+    color: var(--navy);
+  }
+
+  /* ==========  FIRST STEPS LIST  ========== */
+  .first-steps {
+    margin-top: 48px;
+  }
+
+  .first-step-item {
+    padding: 32px 0;
+    border-bottom: 1px solid rgba(28, 44, 68, 0.15);
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .first-step-item:last-child {
+    border-bottom: none;
+  }
+
+  .first-step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 32px;
+    color: var(--darkred);
+    line-height: 1;
+  }
+
+  .first-step-content h3 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .first-step-content .role {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--mauve);
+    margin-bottom: 12px;
+    letter-spacing: 0.1em;
+  }
+
+  .first-step-content p {
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  /* ==========  CLOSING  ========== */
+  .closing {
+    text-align: center;
+    padding: 140px 24px;
+    background:
+      radial-gradient(ellipse at center, rgba(147, 108, 128, 0.2), transparent 70%),
+      var(--navy-deep);
+    position: relative;
+    z-index: 1;
+  }
+
+  .closing-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    color: var(--gold);
+    margin-bottom: 32px;
+    letter-spacing: 0.5em;
+  }
+
+  .closing h2 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 600;
+    line-height: 1.7;
+    margin-bottom: 32px;
+    color: var(--beige);
+  }
+
+  .closing h2 .em {
+    color: var(--mauve-light);
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+  }
+
+  .closing p {
+    max-width: 560px;
+    margin: 0 auto 24px;
+    font-size: 17px;
+    line-height: 2.1;
+    color: var(--beige);
+    opacity: 0.9;
+  }
+
+  .closing .signature {
+    margin-top: 64px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--mauve-light);
+    letter-spacing: 0.2em;
+  }
+
+  /* ==========  ANIMATIONS  ========== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* ==========  RESPONSIVE  ========== */
+  @media (max-width: 640px) {
+    .hero { padding: 60px 20px; }
+    .hero-stats { gap: 32px; }
+    .section { padding: 70px 20px; }
+    .intro { padding: 80px 20px; }
+    .closing { padding: 100px 20px; }
+    .quote-block { padding: 32px 24px 32px 28px; }
+    .first-step-item {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .first-step-num {
+      font-size: 24px;
+    }
+  }
+
+  /* ==========  Section Number  ========== */
+  .section-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    letter-spacing: 0.3em;
+    opacity: 0.6;
+  }
+</style>
+</head>
+<body>
+
+<!-- Botanical decoration -->
+<svg class="botanical-bg tl" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <g fill="none" stroke="#b89aa8" stroke-width="1.2">
+    <path d="M50 380 Q80 300 120 250 T180 150 T220 80"/>
+    <ellipse cx="80" cy="320" rx="20" ry="40" transform="rotate(-30 80 320)"/>
+    <ellipse cx="110" cy="270" rx="18" ry="36" transform="rotate(-25 110 270)"/>
+    <ellipse cx="140" cy="220" rx="16" ry="32" transform="rotate(-20 140 220)"/>
+    <ellipse cx="170" cy="170" rx="14" ry="28" transform="rotate(-15 170 170)"/>
+    <ellipse cx="195" cy="125" rx="12" ry="24" transform="rotate(-10 195 125)"/>
+    <ellipse cx="215" cy="85" rx="10" ry="20" transform="rotate(-5 215 85)"/>
+    <circle cx="225" cy="65" r="6" fill="#c8a96a" stroke="none"/>
+  </g>
+</svg>
+
+<svg class="botanical-bg br" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <g fill="none" stroke="#b89aa8" stroke-width="1.2">
+    <path d="M50 380 Q80 300 120 250 T180 150 T220 80"/>
+    <ellipse cx="80" cy="320" rx="20" ry="40" transform="rotate(-30 80 320)"/>
+    <ellipse cx="110" cy="270" rx="18" ry="36" transform="rotate(-25 110 270)"/>
+    <ellipse cx="140" cy="220" rx="16" ry="32" transform="rotate(-20 140 220)"/>
+    <ellipse cx="170" cy="170" rx="14" ry="28" transform="rotate(-15 170 170)"/>
+    <ellipse cx="195" cy="125" rx="12" ry="24" transform="rotate(-10 195 125)"/>
+    <ellipse cx="215" cy="85" rx="10" ry="20" transform="rotate(-5 215 85)"/>
+    <circle cx="225" cy="65" r="6" fill="#c8a96a" stroke="none"/>
+  </g>
+</svg>
+
+<!-- ==========  HERO  ========== -->
+<section class="hero">
+  <div class="hero-eyebrow">REBEL MUSES CRAFT</div>
+  <h1>
+    成果報告部屋、<br>
+    ぜんぶ<span class="accent">読みました</span>
+  </h1>
+  <div class="hero-period">January — March 2026</div>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="num">29</span>
+      <span class="label">REPORTS</span>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <span class="num">20</span>
+      <span class="label">MEMBERS</span>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <span class="num">3</span>
+      <span class="label">MONTHS</span>
+    </div>
+  </div>
+
+  <div class="hero-scroll">scroll ↓</div>
+</section>
+
+<!-- ==========  INTRO  ========== -->
+<section class="intro">
+  <p class="lead">お疲れさまです、はなです🌿</p>
+  <p>最近、成果報告部屋がすごく動いてるんですよね。<br>
+  1月から3月の3ヶ月で、なんと29件！</p>
+  <p>「みなさんちゃんと読めてますか？」って気になって、<br>
+  私、ぜんぶ読み直してまとめてみました。</p>
+  <p>長くならないように、心動かされたポイントだけ<br>
+  ぎゅっと凝縮してお届けします💌</p>
+</section>
+
+<!-- ==========  SECTION 1: BIG NUMBERS  ========== -->
+<section class="section section-beige">
+  <div class="section-inner">
+    <div class="section-eyebrow"><span class="section-number">CHAPTER 01</span></div>
+    <h2>まず、数字が<span class="accent">エグい</span>人たち🔥</h2>
+    <p style="font-size: 17px; max-width: 640px;">3ヶ月の間に達成した数字を眺めてると、本当にすごいんです。一部だけご紹介します。</p>
+
+    <div class="member-grid">
+      <div class="member-card">
+        <div class="avatar">u</div>
+        <div class="brand">ung. ／ otoyo さん</div>
+        <div class="role">Nail Chip</div>
+        <div class="achievement">1,044,165<span class="yen">円</span></div>
+        <p>2月実績。RMC入会後2回目の100万達成。梱包スタッフ採用、箱の変更、フラット加工無償化、初インスタライブ── 動かした施策の数がすごい。</p>
+      </div>
+
+      <div class="member-card">
+        <div class="avatar">s</div>
+        <div class="brand">son:mul ／ みさと さん</div>
+        <div class="role">Baby Stay</div>
+        <div class="achievement">318,440<span class="yen">円</span></div>
+        <p>1月の実績、目標20万に対して31万円達成。この売上を持って旦那さんに本音を伝え、4月から本業引退・ハンドメイド一本が決まったとのこと…！</p>
+      </div>
+
+      <div class="member-card">
+        <div class="avatar">m</div>
+        <div class="brand">moyulu ／ あゆみ さん</div>
+        <div class="role">Accessory</div>
+        <div class="achievement">128,300<span class="yen">円</span></div>
+        <p>2月、目標5万に対して達成率256％。「フォロワー600人未満で10万超え」という事実は、これから10万を目指す人にとって大きな希望🌱</p>
+      </div>
+
+      <div class="member-card">
+        <div class="avatar">n</div>
+        <div class="brand">ナエのニット ／ ナエ さん</div>
+        <div class="role">Knit</div>
+        <div class="achievement">91,800<span class="yen">円</span></div>
+        <p>1月販売会で全7点完売。母の病気で行動量が制限される中、思い切って価格を上げて単純接触効果の写真戦略でやり切った報告。</p>
+      </div>
+
+      <div class="member-card">
+        <div class="avatar">t</div>
+        <div class="brand">tytymade ／ ヨシエ さん</div>
+        <div class="role">Knit Hat</div>
+        <div class="achievement">2<span class="yen">分で完売</span></div>
+        <p>オーダー会でメイン商品が2分で完売。冬帽子の最終販売を「これを逃すと次の冬まで買えない」と希少性で訴求。</p>
+      </div>
+
+      <div class="member-card">
+        <div class="avatar">M</div>
+        <div class="brand">Maua ／ あゆ さん</div>
+        <div class="role">African Apparel</div>
+        <div class="achievement">140,200<span class="yen">円</span></div>
+        <p>3月オーダー会、目標10万に対して14万円。「いつも初日は売れるけど後半伸びない」課題を、最後のひと押しストーリーで突破。</p>
+      </div>
+    </div>
+
+    <p style="margin-top: 48px; font-size: 16px; opacity: 0.85;">
+      他にも、Ciel candle RIKAKO さん（66,860円・価格改定成功）、しばくま ゆかさん（73,800円・初の5万超え！）、nicori さん（2月実績32.8万円・前月比160%）、atta sachiさん（109,200円）── ぜんぶ「3ヶ月以内」の話です。すごくないですか…？
+    </p>
+  </div>
+</section>
+
+<!-- ==========  SECTION 2: FIRST STEPS  ========== -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-eyebrow"><span class="section-number">CHAPTER 02</span></div>
+    <h2>「初めて」の報告も、<br>ちゃんと<span class="accent">残したい</span></h2>
+    <p style="font-size: 17px; max-width: 640px; opacity: 0.9;">数字が大きい報告ばかりじゃないんです。0→1の一歩こそ、みんなで見ていたい。</p>
+
+    <div class="first-steps">
+      <div class="first-step-item">
+        <div class="first-step-num">01</div>
+        <div class="first-step-content">
+          <h3>TREEDOM ／ やま さん</h3>
+          <div class="role">Wood Accessory · Dip Art</div>
+          <p>リールの初投稿ができたという報告。23歳、ディップアートで再スタート。</p>
+        </div>
+      </div>
+
+      <div class="first-step-item">
+        <div class="first-step-num">02</div>
+        <div class="first-step-content">
+          <h3>Alyssum ／ じゅんな さん</h3>
+          <div class="role">Accessory</div>
+          <p>「初めての販売会成果報告」に挑戦。2回目はもう前回比のデータを並べて、自分でPDCAを回し始めてました。30分かけたデータが消えても2回目を打ち直す粘り強さも好き。</p>
+        </div>
+      </div>
+
+      <div class="first-step-item">
+        <div class="first-step-num">03</div>
+        <div class="first-step-content">
+          <h3>AtelierK ／ 香織 さん</h3>
+          <div class="role">Ceramic Jewelry</div>
+          <p>期間限定ショップに変えてから初の販売会。目標2点に対して1点でしたが、最終日にリピーターさんが購入してくれて「飛び上がるほど嬉しかった」って💐</p>
+        </div>
+      </div>
+
+      <div class="first-step-item">
+        <div class="first-step-num">04</div>
+        <div class="first-step-content">
+          <h3>hash.you ／ yumi さん（3期生）</h3>
+          <div class="role">Marche &amp; Live</div>
+          <p>マルシェとインスタライブ販売デビュー。動画教材の松竹梅の法則を実践して、来店客の手に取る確率90%だったとのこと。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote-block" style="margin-top: 64px;">
+      <p class="quote-text">皆さんの月報や成果報告と比べると、なんともないことかもしれませんが、私の中では大きな進歩となりました。</p>
+      <p class="quote-author">TREEDOM ／ やま さん</p>
+    </div>
+
+    <p style="margin-top: 32px; font-size: 16px; opacity: 0.9;">
+      0→1って、本当に大きい一歩なんですよね。<br>
+      「初めて」を踏み出したみなさん、ちゃんとこの場所が見てます👀✨
+    </p>
+  </div>
+</section>
+
+<!-- ==========  SECTION 3: COMEBACK  ========== -->
+<section class="section section-mauve">
+  <div class="section-inner">
+    <div class="section-eyebrow"><span class="section-number" style="color: var(--navy);">CHAPTER 03</span></div>
+    <h2>休んでも、<span class="accent">戻ってこれる</span></h2>
+    <p style="font-size: 17px; max-width: 640px;">これも書きたかった話。</p>
+
+    <p style="margin-top: 32px; font-size: 17px; line-height: 2;">
+      <strong>atta ／ サチ さん</strong>、11月から2ヶ月お休みされてたんですよね。そして1月の販売会、目標5万に対して<strong>10.9万円達成</strong>…！
+    </p>
+
+    <div class="quote-block">
+      <p class="quote-text">「本業との両立は甘いのか？」「何を発信すればいいのか…」と悩み、一度立ち止まってブランディングを徹底的に見直しました。</p>
+      <p class="quote-author">atta ／ サチ さん</p>
+    </div>
+
+    <p style="font-size: 17px; line-height: 2;">サチさん自身がこう書いてくれてました：</p>
+
+    <div class="quote-block">
+      <p class="quote-text">私のようなタイプでも、一度休んで整えることで再始動できました。この経験がどなたかの希望になれば幸いです。</p>
+      <p class="quote-author">atta ／ サチ さん</p>
+    </div>
+
+    <p style="font-size: 17px; line-height: 2; margin-top: 32px;">
+      これ読めただけでも、成果報告部屋やっててよかったって思いました🥹
+    </p>
+
+    <p style="font-size: 16px; line-height: 2; margin-top: 24px; opacity: 0.9;">
+      mio さん（irohaにクレヨン）も「気持ちが低浮上だったがほぼスケジュール通り遂行できた」と書いてくれてたし、ナエさんも家族の事情の中で完売達成。<br><br>
+      走れない時期があっても、戻ってこれる。<br>
+      RMCのこの場所のあり方が、報告のあちこちに現れてました。
+    </p>
+  </div>
+</section>
+
+<!-- ==========  SECTION 4: UNFINISHED REPORTS  ========== -->
+<section class="section section-darkred">
+  <div class="section-inner">
+    <div class="section-eyebrow"><span class="section-number">CHAPTER 04</span></div>
+    <h2>「未達」の報告こそ、<br><span class="accent">価値がある</span></h2>
+    <p style="font-size: 17px; max-width: 640px; opacity: 0.95;">そして個人的に一番伝えたいのが、目標未達の報告。これがめちゃくちゃ学びになるんです。</p>
+
+    <div class="member-grid" style="margin-top: 48px;">
+      <div class="member-card" style="background: rgba(242, 236, 229, 0.08); border-color: rgba(242, 236, 229, 0.2);">
+        <div class="avatar" style="background: var(--mauve-light); color: var(--darkred);">l</div>
+        <div class="brand">lisora ／ あやの さん</div>
+        <div class="role">Anniversary Goods</div>
+        <p style="font-size: 14px; line-height: 1.95;">3回の販売会のうち2回が未達。でも毎回「値段がネックだったかも」「機能面ばかりの訴求になってた」って仮説を立てて、次に向けてる。</p>
+      </div>
+
+      <div class="member-card" style="background: rgba(242, 236, 229, 0.08); border-color: rgba(242, 236, 229, 0.2);">
+        <div class="avatar" style="background: var(--mauve-light); color: var(--darkred);">n</div>
+        <div class="brand">negne ／ みなみ さん</div>
+        <div class="role">Paracord Bag</div>
+        <p style="font-size: 14px; line-height: 1.95;">2月後半は失速の報告。それでも反省点を一つひとつ言葉にしてて、本当に誠実。</p>
+      </div>
+
+      <div class="member-card" style="background: rgba(242, 236, 229, 0.08); border-color: rgba(242, 236, 229, 0.2);">
+        <div class="avatar" style="background: var(--mauve-light); color: var(--darkred);">d</div>
+        <div class="brand">ドリーミィ さん</div>
+        <div class="role">Live Sales</div>
+        <p style="font-size: 14px; line-height: 1.95;">3月に泣き崩れたって書いてくれてました。そこから「ライブ販売辞めて月2のBASE販売に変える」と方針転換。</p>
+      </div>
+    </div>
+
+    <p style="margin-top: 48px; font-size: 17px; line-height: 2;">
+      「うまくいかなかった時にどう書くか」が、このサロンの空気を作ってくれてます。<br>
+      <strong style="color: var(--mauve-light);">未達でも書く。</strong>これが本当に強い文化だなって。
+    </p>
+  </div>
+</section>
+
+<!-- ==========  CLOSING  ========== -->
+<section class="closing">
+  <div class="closing-mark">✦ ✦ ✦</div>
+
+  <h2>
+    数字を超えた人にも、未達だった人にも、<br>
+    初めての一歩を踏み出した人にも、<br>
+    それぞれの<span class="em">「進んだ証」</span>がある<br>
+    3ヶ月でした。
+  </h2>
+
+  <p>
+    ここに名前を出せなかった報告も、ぜんぶ読んでます。<br>
+    ぜんぶ、価値があります。
+  </p>
+
+  <p>
+    「成果報告、何書けばいいかわからない…」って人がいたら、<br>
+    この3ヶ月の29件、ぜひ覗いてみてほしい。<br>
+    書き方の参考、もう山ほどあります💌
+  </p>
+
+  <p style="margin-top: 48px; font-size: 19px;">
+    4月以降の成果報告も、<br>
+    本気で楽しみにしてます🔥
+  </p>
+
+  <div class="signature">— Hana / RMC</div>
+</section>
+
+</body>
+</html>
